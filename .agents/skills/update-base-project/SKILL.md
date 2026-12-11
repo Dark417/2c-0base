@@ -1,12 +1,12 @@
 ---
 name: "update-base-project"
-description: "Use only when I say 'update base' or 'update base project' inside a working project: find the workflow rules written in this project that are project-agnostic (branching, branch names, push rules, hand-over, report format) and copy them into the matching part of the base template D:\\1X\\0base."
+description: "Use only when I say 'update base' or 'update base project' inside a working project: find the workflow rules written in this project that are project-agnostic (branching, branch names, push rules, hand-over, report format) and copy them into the matching part of the base template D:\\1X\\2c-0base."
 ---
 
 # update-base-project
 
 > Carry general workflow rules from the project I am working in back to the base template, so the next project starts with them.
-> Source of truth: `D:\1X\0base\.agents\skills\update-base-project\`. The user-level copy in `~/.claude/skills/` follows it (skill `skill-update-base-to-user`).
+> Source of truth: `D:\1X\2c-0base\.agents\skills\update-base-project\`. The user-level copy in `~/.claude/skills/` follows it (skill `skill-update-base-to-user`).
 
 ## Index
 
@@ -25,7 +25,7 @@ description: "Use only when I say 'update base' or 'update base project' inside 
 On demand only; never run it on your own.
 
 - I say `update base` or `update base project` while working in a project.
-- The project is the current working project; the base is `D:\1X\0base`.
+- The project is the current working project; the base is `D:\1X\2c-0base`.
 - If the current folder is the base itself, or was not made from it, say so and stop.
 
 ## 2. Direction
@@ -71,8 +71,8 @@ A rule is general when it describes how work flows, not what this project is.
 7. Keep the template working: `{{PROJECT_NAME}}`, `{{DATE}}` and the `base-only` markers stay intact.
    - A line meant for the base alone (not for projects) goes inside markers or in `BASE-ONLY.md`'s file list.
 8. If a skill under the base's `.agents/skills/` changed, run skill `skill-update-base-to-user`.
-9. Commit and push the base (it is a private GitHub repo): `git -C D:/1X/0base add -A`, commit, `git push`.
-   - In Claude Code the Stop hook `push-0base.sh` does it; check `git -C D:/1X/0base status` is clean afterwards.
+9. Commit and push the base (it is a private GitHub repo): `git -C D:/1X/2c-0base add -A`, commit, `git push`.
+   - Any tool: committing is enough, the repo's post-commit hook pushes; uncommitted edits are pushed within 10 minutes by the scheduled task (`BASE-ONLY.md` section 5).
 
 ## 5. Where Each Thing Goes
 

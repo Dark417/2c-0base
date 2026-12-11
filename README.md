@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}}
 
-> TODO: one line on what this project does. Created {{DATE}} from the `0base` template.
+> TODO: one line on what this project does. Created {{DATE}} from the `2c-0base` template.
 
 ## Index
 
@@ -75,8 +75,8 @@ Every command, mode and valid combination is in `AGENTS.md` section 4; agents ru
 
 This section is for the base only; skill `project-init-update` removes it from new projects.
 
-- **What the base is**: an empty project skeleton at `D:\1X\0base` with the files above, placeholders and no code.
-- **Repo**: <https://github.com/Dark417/0base> (private).
+- **What the base is**: an empty project skeleton at `D:\1X\2c-0base` with the files above, placeholders and no code.
+- **Repo**: <https://github.com/Dark417/2c-0base> (private).
 - **Base-only parts**: `BASE-ONLY.md` lists what projects never copy (whole files and marked blocks such as this section).
 - **Placeholders**
   - `{{PROJECT_NAME}}`: the project name.
@@ -88,7 +88,7 @@ This section is for the base only; skill `project-init-update` removes it from n
   - With `gh:` it also creates the GitHub repo (private unless you say public) and pushes.
   - Any tool that loads the skill can run it: Claude Code, Codex, Gemini CLI, Antigravity, Cline.
 - **Start a project, by hand**
-  1. Copy `D:\1X\0base` to the destination, without any `.git` folder.
+  1. Copy `D:\1X\2c-0base` to the destination, without any `.git` folder.
   2. Replace `{{PROJECT_NAME}}` and `{{DATE}}` in every file.
   3. Delete this section and its Index line from `README.md`, plus everything listed in `BASE-ONLY.md`.
   4. Fill the `TODO`s in `README.md` and `AGENTS.md`.
@@ -99,9 +99,9 @@ This section is for the base only; skill `project-init-update` removes it from n
   - Never copy over a non-empty folder.
   - Never create a GitHub repo unless asked; default to private.
   - Fill `AGENTS.md` first (stack, commands): it is what every tool reads.
-  - Do not edit `D:\1X\0base` while building a project.
+  - Do not edit `D:\1X\2c-0base` while building a project.
 - **Changing the base**
-  - Edit the files in `D:\1X\0base`, not in a project copy.
+  - Edit the files in `D:\1X\2c-0base`, not in a project copy.
   - Keep the `CLAUDE.md` imports and the `AGENTS.md` load table in step.
   - Base-only content goes in `BASE-ONLY.md` (list or markers), never in the shared text.
   - Every change is committed and pushed (`BASE-ONLY.md` section 5).

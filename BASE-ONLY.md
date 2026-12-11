@@ -55,7 +55,10 @@ Parts of a shared file that stay in the base. Wrap them in markers; the script d
 ## 5. Publishing
 
 - The base is a private GitHub repo; its URL is in `README.md` section 5.
-- Every change is committed and pushed:
-  - **Claude Code**: the user-level Stop hook `push-0base.sh` commits and pushes after each turn that left the base changed.
-  - **Other tools**: commit and push by hand after editing (`git add -A`, `git commit`, `git push`).
+- Every change is committed and pushed, whichever AI tool or editor made it. One script, `~/.claude/hooks/push-2c-0base.sh`, does it (commit what changed, push what the remote lacks), started three ways:
+  - **Any tool, any editor**: Windows scheduled task `2c-0base-push`, every 10 minutes, hidden.
+  - **Any commit**: the repo's `.git/hooks/post-commit` pushes at once (local only, not in git).
+  - **Claude Code**: the Stop hook also runs it after every turn, so no 10-minute wait.
+- Nothing to do by hand; to push at once from another tool, commit (the post-commit hook pushes).
+- Push errors: `~/.claude/hooks/push-2c-0base.log`.
 - Base-only still means "not copied into projects"; it does not hide content from the base repo itself. Never commit secrets here.
