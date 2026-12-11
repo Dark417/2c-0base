@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local tool links (project-init-update links .claude/skills to .agents/skills)
+.claude/
+
+# dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# review copies written next to an edited doc
+*-temp.md
+
+# local chat log and files saved by the Claude desktop app
+.chat-log/
+Claude outputs/
+
+# generated reports
+reports/
