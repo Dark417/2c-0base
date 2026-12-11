@@ -42,12 +42,17 @@ These apply to every task. The detail is in `.agents/rules/ai-coding.md`.
 |---|---|---|
 | `AGENTS.md` | always | every tool |
 | `.agents/rules/*.md` | always | Claude Code imports them, Antigravity auto-loads them |
+| `.agents/state/PROGRESS.md` | every session start | the top entry only; `scripts/session-start.sh` prints it |
 | `.agents/history.md` | on demand | read the top 3 entries when resuming work |
+| `docs/decisions.md` | on demand | before changing something a decision covers |
 | `docs/index.md`, `docs/*` | on demand | read the index, then only the docs the task touches |
 | `.agents/skills/*` | on task | name and description always; body when the task matches |
 
 - Tools that do not load `.agents/rules/*.md` themselves (Codex, Gemini CLI, Cline) must read those files by name.
   - Skip any file whose content is already in your context.
+- **Large projects**: a subfolder may have its own `AGENTS.md` (or `CLAUDE.md`) for rules that only apply there. Claude Code loads it only when it works with files in that folder; other tools read it by name.
+  - Claude Code only: rules in `.claude/rules/*.md` with `paths:` frontmatter load only for matching files.
+  - Keep each always-loaded file under 200 lines.
 
 ## 4. Commands
 
@@ -80,26 +85,38 @@ These apply to every task. The detail is in `.agents/rules/ai-coding.md`.
   - Examples: a decision and why, a gotcha, a command that works.
   - Keep it under about 50 lines; prune lines that went stale.
   - Facts about the user belong at user level, not here.
-- **History** (`.agents/history.md`): after a work session, add an entry at the top.
-  - Entry: date, what changed, what is next.
+- **Progress** (`.agents/state/PROGRESS.md`): where things stand now. Newest entry on top; agents read only the top entry.
+  - Add a new entry with every task commit, in the same commit. Never edit an older entry.
+  - The top entry must stand alone: every field filled, no "same as above". Format: the file's header.
+- **History** (`.agents/history.md`): what happened. One entry per session, on top: done, decisions, next.
+- **Decisions** (`docs/decisions.md`): one row per decision an agent or the user made, newest on top, with the reason.
+- **Chat log** (`.chat-log/`): what the user asked and what the agent did, per request. Committed. Skill `project-chat-log`.
+- **Task detail** (numbers, measurements, what was tried) goes in the task's notes in the task list, not in Progress or History.
 - **Context** (`docs/`): specs, designs, API notes, decisions.
   - Add every new doc to `docs/index.md` with a "read when" line.
-- All three are committed: no secrets, no personal data.
+- All of these are committed: no secrets, no keys, no tokens.
 
 ## 7. Skills
 
 - Project skills live in `.agents/skills/<name>/SKILL.md`, shared by every tool.
 - User-level skills (for example `coding-workflow`) still apply when installed.
 - Never give a project skill the same name as a user-level skill; tools resolve duplicates differently.
-  - Exception: skills that ship with the base template (`update-base-project`); the template copy is the source of truth.
+  - Exception: skills that ship with the base template (`update-base-project`, `project-chat-log`); the template copy is the source of truth.
 
 ## 8. Branches and Sessions
 
-Plain idea: one session, one branch, one pull request into `main`. Applies once the project has a git remote.
+Plain idea: trunk-based. `main` plus one short branch per session; every change reaches `main` through a pull request. Applies once the project has a git remote.
 
-- **Branches follow sessions, not devices**: no long-lived branch per device or per phase; `main` is the integration branch.
-- **Start of a session** (any device): `git fetch`, then branch from the latest `main` as `<tool>/<topic>` (for example `claude/<topic>`). Never resume a stale branch.
-- **End of a session**: push the branch, open a pull request into `main`, merge it once the check command is green.
-  - A session that ends red stays a draft pull request; the next session continues on that same branch.
-- **One device at a time.** If two must run together, split the tasks first and write the split down where both sessions read it.
-- **Push rules**: push only a named work branch; never `main`, never forced.
+- **Two levels**: `main` (integration) and session branches `<tool>/<topic>` (for example `claude/<topic>`, `codex/<topic>`). No phase, device or develop branches.
+  - Phases are tags, not branches: `p<n>-done` when the phase review passes; `played-p<n>` after the user plays or checks it.
+- **Sessions are sequential** (the user guarantees it). If two overlap anyway, the later session merges the earlier one's branch before its own merge.
+- **Start of a session** (every tool, every device): run `sh scripts/session-start.sh` and read its output; Claude Code runs it for you from a hook. Then pick the start point:
+  - an open pull request labelled `needs-review`: on the PC, review it (skill `review-code`), fix, merge, then go on from `main`;
+  - an open draft pull request (work in progress): continue on its branch;
+  - otherwise: branch from the latest `origin/main`.
+- **During the session**: after every task whose check passes, commit and push. The first push opens a draft pull request into `main`; later pushes add to it.
+- **Before merging**: `git fetch`; if `origin/main` moved, merge it into your branch (never rebase) and run the check again. Merge only when it is green.
+- **Review**: entry points on the PC (Claude Code, a Claude chat linked to the PC, Codex, Gemini) run skill `review-code` before merging. A cloud session cannot (the reviewers live on the PC): it labels its pull request `needs-review` and does not merge.
+- **End of a session**: clean working tree, everything pushed, a new top entry in `.agents/state/PROGRESS.md`, a new top entry in `.agents/history.md`.
+- **Push rules**: push only your session branch; never `main`, never forced, never rebase a branch that was pushed.
+- **GitHub (optional, public repos only)**: a ruleset on `main` (pull request required, no force push, no deletion) enforces this for every tool. Skill `project-init-update` adds it when it creates a public repo.

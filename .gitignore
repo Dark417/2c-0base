@@ -3,8 +3,9 @@
 .env.*
 !.env.example
 
-# local tool links (project-init-update links .claude/skills to .agents/skills)
-.claude/
+# Claude Code: settings.json is committed; the skills link and personal settings stay local
+.claude/skills
+.claude/settings.local.json
 
 # dependencies and build output
 node_modules/
@@ -22,8 +23,7 @@ Thumbs.db
 # review copies written next to an edited doc
 *-temp.md
 
-# local chat log and files saved by the Claude desktop app
-.chat-log/
+# files saved by the Claude desktop app (the chat log in .chat-log/ IS committed)
 Claude outputs/
 
 # generated reports

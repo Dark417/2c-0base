@@ -34,10 +34,18 @@ One shared set of instruction files, so every AI tool reads the same rules, skil
     rules/             always loaded
       ai-coding.md     how to work with AI on this project
       memory.md        durable facts and decisions (short)
-    history.md         dated work log, newest first; on demand
+    state/PROGRESS.md  where things stand; newest entry on top; read at every session start
+    history.md         what happened, one entry per session, newest first; on demand
     skills/            project skills: <name>/SKILL.md; on task
+  .chat-log/           what the user asked and what the agent did; committed
+  scripts/
+    session-start.sh   git state against GitHub + top Progress entry; run first in every session
+    hooks/             Claude Code hook scripts (chat log, push check)
+  setup/
+    claude-settings.json  Claude Code hooks; install as .claude/settings.json
   docs/
     index.md           router to context docs; on demand
+    decisions.md       one row per decision, newest on top
 ```
 
 - **Always loaded**: `AGENTS.md` and `.agents/rules/`.
@@ -46,7 +54,7 @@ One shared set of instruction files, so every AI tool reads the same rules, skil
   - They can grow; the agent reads them only when the task needs them.
 - **CLAUDE.md** has no rules of its own.
   - Claude Code reads `CLAUDE.md`, so it imports `AGENTS.md` and the two rule files with `@`.
-- There is no `.claude/` folder in git.
+- `.claude/settings.json` is committed (installed from `setup/claude-settings.json`); `.claude/skills` and `.claude/settings.local.json` are local.
   - Skill `project-init-update` (init mode) makes a local, git-ignored `.claude/skills` link to `.agents/skills`.
 - Add code under `src/` (or your stack's convention) and list it here.
 
@@ -76,7 +84,7 @@ Every command, mode and valid combination is in `AGENTS.md` section 4; agents ru
 This section is for the base only; skill `project-init-update` removes it from new projects.
 
 - **What the base is**: an empty project skeleton at `D:\1X\2c-0base` with the files above, placeholders and no code.
-- **Repo**: <https://github.com/Dark417/2c-0base> (private).
+- **Repo**: <https://github.com/Dark417/2c-0base> (public since 2026-12-11; ruleset on `main`: no force push, no deletion; direct pushes allowed for the base's own auto-push).
 - **Base-only parts**: `BASE-ONLY.md` lists what projects never copy (whole files and marked blocks such as this section).
 - **Placeholders**
   - `{{PROJECT_NAME}}`: the project name.

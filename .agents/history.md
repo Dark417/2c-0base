@@ -1,8 +1,15 @@
 # Work History
 
-> Newest first. One entry per work session: date, what changed, what is next. Not auto-loaded; read the top 3 entries when resuming.
+> What happened, one entry per session, newest on top. Where things stand now: `.agents/state/PROGRESS.md`.
+>
+> Entry format:
+> ## YYYY-MM-DD · <tool> on <device> · <branch>
+> - Done: <tasks and what they changed>
+> - Decisions: <one line each, or "see docs/decisions.md">
+> - Next: <next task>
 
-## {{DATE}}
+## {{DATE}} · project-init-update · main
 
-- Project created from the `0base` template.
-- Next: fill the `TODO`s in `README.md` and `AGENTS.md`.
+- Done: project created from the `2c-0base` template.
+- Decisions: none.
+- Next: fill the TODOs in `README.md` and `AGENTS.md`.

@@ -6,4 +6,4 @@
 
 | Doc | Read when |
 |---|---|
-| None yet | Add a row here whenever you add a doc to `docs/` |
+| [Decisions](decisions.md) | Before changing something a past decision covers: one row per decision, newest on top |
