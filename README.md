@@ -40,6 +40,7 @@ One shared set of instruction files, so every AI tool reads the same rules, skil
   .chat-log/           what the user asked and what the agent did; committed
   scripts/
     session-start.sh   git state against GitHub + top Progress entry; run first in every session
+    lane.sh            parallel lanes: worktree + branch + claimed draft PR per lane (new, list, done)
     hooks/             Claude Code hook scripts (chat log, push check)
   setup/
     claude-settings.json  Claude Code hooks; install as .claude/settings.json
