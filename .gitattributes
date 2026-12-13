@@ -1,3 +1,4 @@
+*.cmd text eol=crlf
 # Append-only logs: parallel lanes each add entries; keep both sides on merge.
 .agents/state/PROGRESS.md merge=union
 .agents/history.md merge=union
